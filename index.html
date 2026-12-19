@@ -15,9 +15,11 @@
   <p><a id="go" href="#">自動で開かない場合はここをタップ</a></p>
 </div>
 <script>
-  var t = new URLSearchParams(location.search).get('t') || '';
+  var q = new URLSearchParams(location.search);
+  var t = q.get('t') || '';
   var ok = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t);
-  var dest = ok ? 'hatch://thread/' + t : 'hatch://thread/5f9c72a8-bc52-4a80-9fc6-67ebaf196679';
+  var id = ok ? t : '5f9c72a8-bc52-4a80-9fc6-67ebaf196679';
+  var dest = (q.get('m') === 'web') ? 'https://muse.ai/thread/' + id : 'hatch://thread/' + id;
   document.getElementById('go').href = dest;
   setTimeout(function(){ location.href = dest; }, 600);
 </script>
