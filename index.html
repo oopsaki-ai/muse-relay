@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋へ移動中…</title>
+<style>
+  body { font-family: sans-serif; background:#111; color:#eee; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+  a { color:#7fd4ff; font-size:20px; }
+</style>
+</head>
+<body>
+<div>
+  <p>部屋へ移動中…</p>
+  <p><a id="go" href="#">自動で開かない場合はここをタップ</a></p>
+</div>
+<script>
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var ok = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t);
+  var dest = ok ? 'hatch://thread/' + t : 'hatch://thread/5f9c72a8-bc52-4a80-9fc6-67ebaf196679';
+  document.getElementById('go').href = dest;
+  setTimeout(function(){ location.href = dest; }, 600);
+</script>
+</body>
+</html>
